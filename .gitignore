@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+Delivery_Route_Optimization_31_Features.csv
+Delivery_Route_Optimization_31_Features_foodtype.csv
+Delivery_Route_Optimization_Final.csv
+Original_Full_Real_World_Dataset.csv
+project_base_dataset.csv
