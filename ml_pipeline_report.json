@@ -1,0 +1,336 @@
+{
+  "total_rows": 931351,
+  "duplicate_order_id": 0,
+  "missing_values": {},
+  "date_parse_bad": 0,
+  "cleaning": {
+    "outlier_method": "IQR capping (1.5*IQR) using reservoir-sample quantiles (50k). Targets NOT capped.",
+    "caps": {
+      "partner_to_pickup_km": {
+        "q1": 1.4116,
+        "median": 2.4494,
+        "q3": 3.7426,
+        "iqr": 2.331,
+        "lo": 0.0,
+        "hi": 7.2392
+      },
+      "predicted_eta": {
+        "q1": 5.3228,
+        "median": 9.4543,
+        "q3": 14.7267,
+        "iqr": 9.404,
+        "lo": 0.0,
+        "hi": 28.8326
+      },
+      "route1_min": {
+        "q1": 5.6256,
+        "median": 9.9983,
+        "q3": 15.6047,
+        "iqr": 9.9791,
+        "lo": 0.0,
+        "hi": 30.5734
+      },
+      "route2_min": {
+        "q1": 5.7354,
+        "median": 10.1583,
+        "q3": 15.9793,
+        "iqr": 10.2439,
+        "lo": 0.0,
+        "hi": 31.3451
+      },
+      "route3_min": {
+        "q1": 5.8875,
+        "median": 10.4421,
+        "q3": 16.2869,
+        "iqr": 10.3994,
+        "lo": 0.0,
+        "hi": 31.8859
+      },
+      "recommended_route_min": {
+        "q1": 5.3228,
+        "median": 9.4543,
+        "q3": 14.7267,
+        "iqr": 9.404,
+        "lo": 0.0,
+        "hi": 28.8326
+      },
+      "fuel_consumed_litres": {
+        "q1": 0.0336,
+        "median": 0.0598,
+        "q3": 0.0953,
+        "iqr": 0.0618,
+        "lo": 0.0,
+        "hi": 0.188
+      },
+      "fuel_cost_inr": {
+        "q1": 3.5268,
+        "median": 6.2837,
+        "q3": 10.0106,
+        "iqr": 6.4838,
+        "lo": 0.0,
+        "hi": 19.7363
+      },
+      "updated_eta_if_traffic_increases": {
+        "q1": 6.8154,
+        "median": 12.153,
+        "q3": 19.1502,
+        "iqr": 12.3348,
+        "lo": 0.0,
+        "hi": 37.6525
+      },
+      "distance_km": {
+        "q1": 1.3684,
+        "median": 2.4144,
+        "q3": 3.723,
+        "iqr": 2.3547,
+        "lo": 0.0,
+        "hi": 7.2551
+      },
+      "actual_delivery_min": {
+        "q1": 83.0,
+        "median": 151.0,
+        "q3": 256.0,
+        "iqr": 173.0,
+        "lo": 0.0,
+        "hi": 515.5
+      },
+      "courier_on_time_pct": {
+        "q1": 10.4728,
+        "median": 15.4018,
+        "q3": 20.0759,
+        "iqr": 9.6031,
+        "lo": 0.0,
+        "hi": 34.4806
+      },
+      "number_of_orders": {
+        "q1": 960.0,
+        "median": 2327.0,
+        "q3": 3135.0,
+        "iqr": 2175.0,
+        "lo": 0.0,
+        "hi": 6397.5
+      }
+    },
+    "pickup_location_cleaned": "Approximate pickup - Chongqing -> Chongqing (already applied)",
+    "order_datetime_moved_to_col1": true,
+    "rows_dropped": 0,
+    "values_imputed": 0
+  },
+  "eda": {
+    "target_delivered_on_time": {
+      "1": 0,
+      "note": "see split counts"
+    },
+    "date_range": "2000-05-01 06:11:00 to 2000-12-08 12:10:00",
+    "categoricals": {
+      "vehicle_type": {
+        "Bike": 558189,
+        "Van": 93121,
+        "Scooter": 280041
+      },
+      "order_type": {
+        "Grocery": 232042,
+        "Pharmacy": 139189,
+        "Food delivery": 560120
+      },
+      "traffic_level": {
+        "Medium": 419451,
+        "High": 232935,
+        "Low": 278965
+      },
+      "recommended_route": {
+        "Route 1": 355567,
+        "Route 3": 263089,
+        "Route 2": 312695
+      },
+      "weather": {
+        "Rainy": 185909,
+        "Sunny": 466803,
+        "Cloudy": 278639
+      }
+    },
+    "numeric_cleaned_summary": {
+      "actual_delivery_min": {
+        "min": 0.0,
+        "max": 128630.0,
+        "mean": 310.5352922797098
+      },
+      "distance_km": {
+        "min": 0.0,
+        "max": 7.255082,
+        "mean": 2.7253433956301225
+      },
+      "recommended_route_min": {
+        "min": 0.1,
+        "max": 28.832646,
+        "mean": 10.831388337673047
+      },
+      "partner_to_pickup_km": {
+        "min": 0.0,
+        "max": 7.23919,
+        "mean": 2.7470930269533977
+      },
+      "fuel_consumed_litres": {
+        "min": 0.0,
+        "max": 0.187965,
+        "mean": 0.07123740754121816
+      },
+      "fuel_cost_inr": {
+        "min": 0.0,
+        "max": 19.736277,
+        "mean": 7.479924315338717
+      }
+    }
+  },
+  "feature_engineering": [
+    "order_hour",
+    "order_dayofweek",
+    "order_month",
+    "is_weekend",
+    "route_time_spread",
+    "route_time_std",
+    "min_route_min",
+    "max_route_min",
+    "pickup_dest_lat_diff",
+    "pickup_dest_lon_diff",
+    "partner_near_pickup",
+    "distance_per_min_pred",
+    "one-hot: vehicle_type, order_type, traffic_level, recommended_route, weather"
+  ],
+  "feature_selection": {
+    "dropped_constant": [
+      "number_of_routes (constant=3)",
+      "pickup_location (constant)",
+      "delivery_destination (constant)"
+    ],
+    "dropped_identifier": [
+      "order_id",
+      "delivery_partner_id (high cardinality 1494)"
+    ],
+    "dropped_leaky_model_outputs_from_selected_set": [
+      "predicted_eta",
+      "updated_eta_if_traffic_increases (kept in ml_ready file, excluded from train/test selected)"
+    ],
+    "kept_targets": [
+      "actual_delivery_min (regression)",
+      "delivered_on_time (classification)"
+    ],
+    "selected_feature_count": 43,
+    "correlations": [
+      {
+        "feature": "courier_on_time_pct",
+        "pearson_vs_actual_delivery_min": -0.11984,
+        "pearson_vs_delivered_on_time": 0.23079
+      },
+      {
+        "feature": "partner_to_pickup_km",
+        "pearson_vs_actual_delivery_min": 0.08809,
+        "pearson_vs_delivered_on_time": -0.1466
+      },
+      {
+        "feature": "distance_km",
+        "pearson_vs_actual_delivery_min": 0.08045,
+        "pearson_vs_delivered_on_time": -0.14499
+      },
+      {
+        "feature": "route1_min",
+        "pearson_vs_actual_delivery_min": 0.07823,
+        "pearson_vs_delivered_on_time": -0.1411
+      },
+      {
+        "feature": "predicted_eta",
+        "pearson_vs_actual_delivery_min": 0.07816,
+        "pearson_vs_delivered_on_time": -0.14099
+      },
+      {
+        "feature": "recommended_route_min",
+        "pearson_vs_actual_delivery_min": 0.07816,
+        "pearson_vs_delivered_on_time": -0.14099
+      },
+      {
+        "feature": "route3_min",
+        "pearson_vs_actual_delivery_min": 0.07794,
+        "pearson_vs_delivered_on_time": -0.14073
+      },
+      {
+        "feature": "route2_min",
+        "pearson_vs_actual_delivery_min": 0.07726,
+        "pearson_vs_delivered_on_time": -0.13903
+      },
+      {
+        "feature": "updated_eta_if_traffic_increases",
+        "pearson_vs_actual_delivery_min": 0.07697,
+        "pearson_vs_delivered_on_time": -0.13891
+      },
+      {
+        "feature": "fuel_consumed_litres",
+        "pearson_vs_actual_delivery_min": 0.06898,
+        "pearson_vs_delivered_on_time": -0.1281
+      },
+      {
+        "feature": "fuel_cost_inr",
+        "pearson_vs_actual_delivery_min": 0.06898,
+        "pearson_vs_delivered_on_time": -0.1281
+      },
+      {
+        "feature": "pickup_lat",
+        "pearson_vs_actual_delivery_min": 0.06508,
+        "pearson_vs_delivered_on_time": -0.03633
+      },
+      {
+        "feature": "partner_current_lat",
+        "pearson_vs_actual_delivery_min": 0.06508,
+        "pearson_vs_delivered_on_time": -0.03633
+      },
+      {
+        "feature": "dest_lat",
+        "pearson_vs_actual_delivery_min": 0.06242,
+        "pearson_vs_delivered_on_time": -0.03764
+      },
+      {
+        "feature": "number_of_orders",
+        "pearson_vs_actual_delivery_min": -0.05748,
+        "pearson_vs_delivered_on_time": 0.02392
+      },
+      {
+        "feature": "order_hour",
+        "pearson_vs_actual_delivery_min": -0.05631,
+        "pearson_vs_delivered_on_time": 0.19207
+      },
+      {
+        "feature": "partner_near_pickup",
+        "pearson_vs_actual_delivery_min": -0.04842,
+        "pearson_vs_delivered_on_time": 0.11051
+      },
+      {
+        "feature": "pickup_dest_lon_diff",
+        "pearson_vs_actual_delivery_min": 0.03123,
+        "pearson_vs_delivered_on_time": -0.03102
+      },
+      {
+        "feature": "pickup_dest_lat_diff",
+        "pearson_vs_actual_delivery_min": 0.03038,
+        "pearson_vs_delivered_on_time": -0.02771
+      },
+      {
+        "feature": "dest_lon",
+        "pearson_vs_actual_delivery_min": 0.00947,
+        "pearson_vs_delivered_on_time": -0.0235
+      }
+    ]
+  },
+  "train_test_split": {
+    "method": "stratified random split by delivered_on_time (random.seed=42)",
+    "train_rows": 745688,
+    "test_rows": 185663,
+    "train_positive_delivered_on_time": 118599,
+    "test_positive_delivered_on_time": 29485,
+    "train_positive_rate": 0.159046,
+    "test_positive_rate": 0.158809
+  },
+  "output_files": {
+    "ml_ready_all_features": "C:\\Users\\DELL\\ML-Delivery-Time-Prediction-and-Route-Ranking\\delivery_ml_ready.csv",
+    "train_selected": "C:\\Users\\DELL\\ML-Delivery-Time-Prediction-and-Route-Ranking\\train.csv",
+    "test_selected": "C:\\Users\\DELL\\ML-Delivery-Time-Prediction-and-Route-Ranking\\test.csv"
+  }
+}
