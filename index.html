@@ -1,0 +1,1320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteWise AI - Food Delivery System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fa;
+    color: #263247;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #17243a;
+    color: white;
+    padding: 22px 15px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.subtitle {
+    color: #aebbd0;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #2d466c;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 25px;
+    width: calc(100% - 245px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.stat {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2463b4;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.item-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+.item-image {
+    font-size: 48px;
+    background: #eef3fb;
+    text-align: center;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.item-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.item-card p {
+    color: #65738a;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.price {
+    font-size: 17px;
+    font-weight: bold;
+    color: #176b42;
+    margin: 10px 0;
+}
+
+button.primary,
+button.small {
+    background: #2463b4;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin: 4px 2px;
+}
+
+button.danger {
+    background: #d94141;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+button.success {
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 14px;
+    border: 1px solid #ccd4df;
+    border-radius: 7px;
+    background: white;
+}
+
+label {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.form-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    max-width: 650px;
+    margin-top: 18px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e4e8ef;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #17243a;
+    color: white;
+}
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e7efff;
+    color: #2457a0;
+    font-size: 12px;
+}
+
+.progress {
+    height: 12px;
+    background: #e0e5ed;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #198754;
+    transition: width .3s;
+}
+
+.result-box {
+    background: #eaf3ff;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.route-card {
+    border-left: 5px solid #2463b4;
+    margin: 12px 0;
+}
+
+.muted {
+    color: #68768a;
+    font-size: 13px;
+}
+
+.empty {
+    padding: 20px;
+    color: #68768a;
+    background: white;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 15px;
+    }
+}
+
+@media(max-width: 600px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar button {
+        display: inline-block;
+        width: auto;
+        padding: 9px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <h2>🚚 RouteWise AI</h2>
+    <p class="subtitle">Food & Grocery Delivery</p>
+
+    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+    <button onclick="showPage('restaurants',this)">🍽 Restaurants</button>
+    <button onclick="showPage('food',this)">🍔 Food Items</button>
+    <button onclick="showPage('grocery',this)">🛒 Grocery</button>
+    <button onclick="showPage('customers',this)">👥 Customers</button>
+    <button onclick="showPage('orders',this)">📦 Orders</button>
+    <button onclick="showPage('riders',this)">🏍 Riders</button>
+    <button onclick="showPage('prediction',this)">🤖 Delivery Prediction</button>
+    <button onclick="showPage('routes',this)">🗺 Route Ranking</button>
+    <button onclick="showPage('tracking',this)">📍 Order Tracking</button>
+    <button onclick="showPage('admin',this)">⚙ Admin Dashboard</button>
+</aside>
+
+<main class="main">
+
+<header>
+    <h1 id="pageTitle">Dashboard</h1>
+    <span class="badge">AI Delivery Decision Support</span>
+</header>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+
+<h2>Welcome to RouteWise AI</h2>
+<p class="muted">Food delivery, grocery delivery and predictive decision support system.</p>
+
+<div class="grid">
+    <div class="card"><h3>Restaurants</h3><div class="stat" id="dashRestaurants">100</div></div>
+    <div class="card"><h3>Food Items</h3><div class="stat" id="dashFood">100</div></div>
+    <div class="card"><h3>Grocery Items</h3><div class="stat" id="dashGrocery">200</div></div>
+    <div class="card"><h3>Customers</h3><div class="stat" id="dashCustomers">0</div></div>
+    <div class="card"><h3>Orders</h3><div class="stat" id="dashOrders">0</div></div>
+    <div class="card"><h3>Riders</h3><div class="stat" id="dashRiders">0</div></div>
+</div>
+
+<div class="card">
+    <h3>Project Modules</h3>
+    <p>✔ Restaurant and food management</p>
+    <p>✔ Grocery ordering</p>
+    <p>✔ Customer and rider management</p>
+    <p>✔ Delivery time prediction</p>
+    <p>✔ Multi-route ranking</p>
+    <p>✔ Order status tracking</p>
+</div>
+</section>
+
+<!-- RESTAURANTS -->
+<section id="restaurants" class="page">
+<h2>100 Restaurants</h2>
+
+<div class="filter-row">
+    <input id="restaurantSearch" placeholder="Search restaurant..." oninput="renderRestaurants()">
+    <select id="restaurantLocation" onchange="renderRestaurants()">
+        <option value="">All Locations</option>
+        <option>Vijayawada</option>
+        <option>Kadapa</option>
+        <option>Jammalamadugu</option>
+        <option>Proddatur</option>
+        <option>Kurnool</option>
+    </select>
+</div>
+
+<div id="restaurantList" class="menu-grid"></div>
+</section>
+
+<!-- FOOD -->
+<section id="food" class="page">
+<h2>100 Food Items</h2>
+
+<div class="filter-row">
+    <input id="foodSearch" placeholder="Search food..." oninput="renderFood()">
+    <select id="foodCategory" onchange="renderFood()">
+        <option value="">All Categories</option>
+        <option>Breakfast</option>
+        <option>Meals</option>
+        <option>Snacks</option>
+        <option>Pizza</option>
+        <option>Burgers</option>
+        <option>Desserts</option>
+        <option>Beverages</option>
+    </select>
+</div>
+
+<div id="foodList" class="menu-grid"></div>
+</section>
+
+<!-- GROCERY -->
+<section id="grocery" class="page">
+<h2>200 Grocery Items</h2>
+
+<div class="filter-row">
+    <input id="grocerySearch" placeholder="Search grocery..." oninput="renderGrocery()">
+    <select id="groceryCategory" onchange="renderGrocery()">
+        <option value="">All Categories</option>
+        <option>Vegetables</option>
+        <option>Fruits</option>
+        <option>Dairy</option>
+        <option>Grains</option>
+        <option>Snacks</option>
+        <option>Beverages</option>
+        <option>Household</option>
+        <option>Personal Care</option>
+    </select>
+</div>
+
+<div id="groceryList" class="menu-grid"></div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="customers" class="page">
+<h2>Customer Management</h2>
+
+<div class="form-box">
+    <form id="customerForm">
+        <label>Customer Name</label>
+        <input id="customerName" required>
+
+        <label>Phone Number</label>
+        <input id="customerPhone" maxlength="10" inputmode="numeric" required>
+
+        <label>Address</label>
+        <textarea id="customerAddress" required></textarea>
+
+        <button class="primary">Add Customer</button>
+    </form>
+</div>
+
+<div id="customerList" class="grid"></div>
+</section>
+
+<!-- ORDERS -->
+<section id="orders" class="page">
+<h2>Order Management</h2>
+
+<div class="card">
+    <h3>Shopping Cart</h3>
+    <div id="cartList"></div>
+    <h3 id="cartTotal">Total: ₹0</h3>
+    <button class="primary" onclick="placeOrder()">Place Order</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Items</th>
+<th>Total</th>
+<th>Status</th>
+<th>Update Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="orderTable"></tbody>
+</table>
+</div>
+</section>
+
+<!-- RIDERS -->
+<section id="riders" class="page">
+<h2>Rider Management</h2>
+
+<div class="form-box">
+<form id="riderForm">
+    <label>Rider Name</label>
+    <input id="riderName" required>
+
+    <label>Phone Number</label>
+    <input id="riderPhone" maxlength="10" inputmode="numeric" required>
+
+    <label>Vehicle Number</label>
+    <input id="riderVehicle" required>
+
+    <button class="primary">Register Rider</button>
+</form>
+</div>
+
+<div id="riderList" class="grid"></div>
+</section>
+
+<!-- PREDICTION -->
+<section id="prediction" class="page">
+<h2>AI Delivery Time Prediction</h2>
+<p class="muted">Enter delivery details to estimate the delivery time.</p>
+
+<div class="form-box">
+<form id="predictionForm">
+
+    <label>Delivery Distance (KM)</label>
+    <input type="number" id="distance" min="0.1" step="0.1" value="5" required>
+
+    <label>Restaurant Preparation Time (Minutes)</label>
+    <input type="number" id="prepTime" min="0" value="15" required>
+
+    <label>Traffic Level (0 - 10)</label>
+    <input type="number" id="traffic" min="0" max="10" value="3" required>
+
+    <label>Weather Condition</label>
+    <select id="weather">
+        <option value="1">Clear</option>
+        <option value="1.15">Cloudy</option>
+        <option value="1.3">Rainy</option>
+        <option value="1.4">Heavy Rain</option>
+    </select>
+
+    <label>Average Delivery Speed (KM/hour)</label>
+    <input type="number" id="speed" min="1" value="30" required>
+
+    <button class="primary">Predict Delivery Time</button>
+</form>
+
+<div id="predictionResult"></div>
+</div>
+</section>
+
+<!-- ROUTES -->
+<section id="routes" class="page">
+<h2>Multi-Route Ranking</h2>
+
+<div class="form-box">
+    <label>Delivery Distance (KM)</label>
+    <input type="number" id="routeDistance" min="0.1" value="8">
+
+    <label>Traffic Level (0 - 10)</label>
+    <input type="number" id="routeTraffic" min="0" max="10" value="3">
+
+    <button class="primary" onclick="rankRoutes()">Rank Routes</button>
+</div>
+
+<div id="routeResults"></div>
+<p class="muted">Demo route estimates only. Connect a routing API for actual road routes and live traffic.</p>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking" class="page">
+<h2>Order Tracking</h2>
+
+<div class="form-box">
+    <label>Select Order</label>
+    <select id="trackingOrder" onchange="trackOrder()">
+        <option value="">Select an order</option>
+    </select>
+
+    <div id="trackingResult"></div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+<h2>Admin Dashboard</h2>
+
+<div class="grid">
+    <div class="card"><h3>Total Restaurants</h3><div class="stat" id="adminRestaurants">100</div></div>
+    <div class="card"><h3>Total Food</h3><div class="stat" id="adminFood">100</div></div>
+    <div class="card"><h3>Total Grocery</h3><div class="stat" id="adminGrocery">200</div></div>
+    <div class="card"><h3>Total Customers</h3><div class="stat" id="adminCustomers">0</div></div>
+    <div class="card"><h3>Total Orders</h3><div class="stat" id="adminOrders">0</div></div>
+    <div class="card"><h3>Total Riders</h3><div class="stat" id="adminRiders">0</div></div>
+</div>
+
+<div class="card">
+    <h3>Order Summary</h3>
+    <p id="adminDelivered">Delivered: 0</p>
+    <p id="adminPending">Pending: 0</p>
+    <p id="adminRevenue">Total Order Value: ₹0</p>
+</div>
+
+<h3 style="margin-top:20px">Recent Orders</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+</thead>
+<tbody id="adminOrderTable"></tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+// ---------------- DATA ----------------
+
+const locations = [
+    "Vijayawada", "Kadapa", "Jammalamadugu",
+    "Proddatur", "Kurnool"
+];
+
+const restaurantNames = [
+    "Spice Garden", "Royal Biryani", "Food Palace",
+    "Tasty Hub", "Urban Kitchen", "Green Leaf",
+    "Andhra Meals", "Food Street", "Hot Pot",
+    "Golden Spoon", "Desi Kitchen", "Pizza Corner",
+    "Burger Point", "Healthy Bites", "Family Restaurant",
+    "Chilli House", "Taste Town", "Cafe Delight",
+    "Fresh Kitchen", "South Spice"
+];
+
+const restaurants = [];
+restaurantNames.forEach((name, i) => {
+    locations.forEach((location, j) => {
+        restaurants.push({
+            id: restaurants.length + 1,
+            name: name + " " + (j + 1),
+            location,
+            rating: (3.5 + ((i + j) % 15) / 10).toFixed(1)
+        });
+    });
+});
+
+// 100 food items
+const foodNames = [
+    ["Idli", "Breakfast", 40, "🍘"],
+    ["Dosa", "Breakfast", 60, "🥞"],
+    ["Pongal", "Breakfast", 55, "🍚"],
+    ["Poori", "Breakfast", 50, "🥯"],
+    ["Upma", "Breakfast", 40, "🍲"],
+    ["Veg Meals", "Meals", 120, "🍛"],
+    ["South Indian Meals", "Meals", 140, "🍱"],
+    ["Chicken Biryani", "Meals", 180, "🍗"],
+    ["Veg Biryani", "Meals", 130, "🍚"],
+    ["Curd Rice", "Meals", 70, "🍚"],
+    ["Samosa", "Snacks", 20, "🥟"],
+    ["Pani Puri", "Snacks", 40, "🥙"],
+    ["French Fries", "Snacks", 80, "🍟"],
+    ["Spring Roll", "Snacks", 90, "🥠"],
+    ["Veg Pizza", "Pizza", 160, "🍕"],
+    ["Cheese Pizza", "Pizza", 200, "🍕"],
+    ["Chicken Pizza", "Pizza", 230, "🍕"],
+    ["Veg Burger", "Burgers", 90, "🍔"],
+    ["Cheese Burger", "Burgers", 120, "🍔"],
+    ["Chicken Burger", "Burgers", 150, "🍔"],
+    ["Chocolate Cake", "Desserts", 100, "🍰"],
+    ["Ice Cream", "Desserts", 60, "🍨"],
+    ["Gulab Jamun", "Desserts", 50, "🍮"],
+    ["Brownie", "Desserts", 90, "🍫"],
+    ["Cold Coffee", "Beverages", 80, "☕"],
+    ["Lemon Juice", "Beverages", 40, "🍋"],
+    ["Mango Juice", "Beverages", 60, "🥭"],
+    ["Milkshake", "Beverages", 90, "🥤"]
+];
+
+const foods = Array.from({length: 100}, (_, i) => {
+    const item = foodNames[i % foodNames.length];
+    const multiplier = Math.floor(i / foodNames.length);
+    return {
+        id: i + 1,
+        name: multiplier ? item[0] + " Special " + (multiplier + 1) : item[0],
+        category: item[1],
+        price: item[2] + multiplier * 10,
+        emoji: item[3]
+    };
+});
+
+// 200 grocery items
+const groceryGroups = [
+    {category:"Vegetables", names:["Tomato","Potato","Onion","Carrot","Cabbage","Beans","Brinjal","Spinach","Cucumber","Capsicum","Cauliflower","Beetroot","Radish","Pumpkin","Green Chilli"], price: [20,30,35,40,25,45,30,20,25,50,40,35,30,25,20]},
+    {category:"Fruits", names:["Apple","Banana","Orange","Mango","Grapes","Papaya","Pomegranate","Guava","Watermelon","Pineapple","Kiwi","Pear","Lemon","Mosambi","Strawberry"], price:[120,50,80,100,90,45,140,60,35,70,180,130,40,75,160]},
+    {category:"Dairy", names:["Milk","Curd","Butter","Cheese","Paneer","Ghee","Buttermilk","Cream","Yogurt","Milk Powder"], price:[30,40,55,90,100,150,25,80,45,120]},
+    {category:"Grains", names:["Rice","Wheat Flour","Rava","Toor Dal","Moong Dal","Chana Dal","Urad Dal","Oats","Poha","Corn Flour"], price:[60,45,35,110,100,90,105,80,50,60]},
+    {category:"Snacks", names:["Biscuits","Chips","Namkeen","Popcorn","Noodles","Chocolate","Cookies","Crackers","Peanuts","Mixture"], price:[30,20,40,35,25,50,45,30,40,60]},
+    {category:"Beverages", names:["Tea Powder","Coffee Powder","Green Tea","Fruit Juice","Coconut Water","Soft Drink","Mineral Water","Energy Drink","Badam Milk","Cocoa Powder"], price:[80,120,100,60,35,40,20,70,50,90]},
+    {category:"Household", names:["Dish Wash","Detergent","Floor Cleaner","Toilet Cleaner","Tissue Paper","Garbage Bags","Hand Wash","Room Freshener","Scrub Pad","Cleaning Brush"], price:[50,90,100,85,40,60,65,80,25,45]},
+    {category:"Personal Care", names:["Soap","Shampoo","Toothpaste","Toothbrush","Hair Oil","Face Wash","Body Lotion","Comb","Hand Cream","Sanitary Products"], price:[35,90,70,30,80,100,120,25,90,60]}
+];
+
+const groceries = [];
+groceryGroups.forEach(group => {
+    group.names.forEach((name, i) => {
+        for (let j = 0; j < 2; j++) {
+            groceries.push({
+                id: groceries.length + 1,
+                name: j === 0 ? name : name + " Pack",
+                category: group.category,
+                price: group.price[i] + j * 20,
+                emoji: "🛍️"
+            });
+        }
+    });
+});
+
+// ---------------- STORAGE ----------------
+
+function loadData(key, fallback) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(data) ? data : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let customers = loadData("rw_customers", []);
+let orders = loadData("rw_orders", []);
+let riders = loadData("rw_riders", []);
+let cart = loadData("rw_cart", []);
+
+function saveData() {
+    localStorage.setItem("rw_customers", JSON.stringify(customers));
+    localStorage.setItem("rw_orders", JSON.stringify(orders));
+    localStorage.setItem("rw_riders", JSON.stringify(riders));
+    localStorage.setItem("rw_cart", JSON.stringify(cart));
+}
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
+
+// ---------------- NAVIGATION ----------------
+
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
+    if (button) button.classList.add("active");
+
+    const titles = {
+        dashboard:"Dashboard",
+        restaurants:"Restaurants",
+        food:"Food Items",
+        grocery:"Grocery Store",
+        customers:"Customer Management",
+        orders:"Order Management",
+        riders:"Rider Management",
+        prediction:"Delivery Prediction",
+        routes:"Route Ranking",
+        tracking:"Order Tracking",
+        admin:"Admin Dashboard"
+    };
+
+    document.getElementById("pageTitle").textContent = titles[page] || page;
+    refreshAll();
+}
+
+// ---------------- RESTAURANTS ----------------
+
+function renderRestaurants() {
+    const search = document.getElementById("restaurantSearch").value.toLowerCase();
+    const location = document.getElementById("restaurantLocation").value;
+
+    const filtered = restaurants.filter(r =>
+        (r.name.toLowerCase().includes(search) || r.location.toLowerCase().includes(search)) &&
+        (!location || r.location === location)
+    );
+
+    document.getElementById("restaurantList").innerHTML =
+        filtered.map(r => `
+            <div class="item-card">
+                <div class="item-image">🍽️</div>
+                <h3>${safe(r.name)}</h3>
+                <p>📍 ${safe(r.location)}</p>
+                <p>⭐ ${r.rating}</p>
+                <span class="badge">Restaurant #${r.id}</span>
+            </div>
+        `).join("") || `<p class="empty">No restaurants found.</p>`;
+}
+
+// ---------------- FOOD ----------------
+
+function renderFood() {
+    const search = document.getElementById("foodSearch").value.toLowerCase();
+    const category = document.getElementById("foodCategory").value;
+
+    const filtered = foods.filter(f =>
+        f.name.toLowerCase().includes(search) &&
+        (!category || f.category === category)
+    );
+
+    document.getElementById("foodList").innerHTML =
+        filtered.map(f => `
+            <div class="item-card">
+                <div class="item-image">${f.emoji}</div>
+                <h3>${safe(f.name)}</h3>
+                <p>${safe(f.category)}</p>
+                <div class="price">₹${f.price}</div>
+                <button class="primary" onclick="addToCart('food',${f.id})">Add to Cart</button>
+            </div>
+        `).join("") || `<p class="empty">No food items found.</p>`;
+}
+
+// ---------------- GROCERY ----------------
+
+function renderGrocery() {
+    const search = document.getElementById("grocerySearch").value.toLowerCase();
+    const category = document.getElementById("groceryCategory").value;
+
+    const filtered = groceries.filter(g =>
+        g.name.toLowerCase().includes(search) &&
+        (!category || g.category === category)
+    );
+
+    document.getElementById("groceryList").innerHTML =
+        filtered.map(g => `
+            <div class="item-card">
+                <div class="item-image">${g.emoji}</div>
+                <h3>${safe(g.name)}</h3>
+                <p>${safe(g.category)}</p>
+                <div class="price">₹${g.price}</div>
+                <button class="primary" onclick="addToCart('grocery',${g.id})">Add to Cart</button>
+            </div>
+        `).join("") || `<p class="empty">No grocery items found.</p>`;
+}
+
+// ---------------- CART ----------------
+
+function findItem(type, id) {
+    return type === "food"
+        ? foods.find(item => item.id === id)
+        : groceries.find(item => item.id === id);
+}
+
+function addToCart(type, id) {
+    const item = findItem(type, id);
+    if (!item) return;
+
+    const existing = cart.find(c => c.type === type && c.id === id);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            type,
+            id,
+            name: item.name,
+            price: item.price,
+            quantity: 1
+        });
+    }
+
+    saveData();
+    renderCart();
+    alert(item.name + " added to cart");
+}
+
+function changeQuantity(type, id, amount) {
+    const item = cart.find(c => c.type === type && c.id === id);
+    if (!item) return;
+
+    item.quantity += amount;
+    if (item.quantity <= 0) {
+        cart = cart.filter(c => !(c.type === type && c.id === id));
+    }
+
+    saveData();
+    renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById("cartList");
+
+    if (!cart.length) {
+        container.innerHTML = `<p class="empty">Your cart is empty.</p>`;
+        document.getElementById("cartTotal").textContent = "Total: ₹0";
+        return;
+    }
+
+    container.innerHTML = cart.map(c => `
+        <div class="card" style="margin:8px 0">
+            <b>${safe(c.name)}</b>
+            <p>₹${c.price} × ${c.quantity} = ₹${c.price * c.quantity}</p>
+            <button class="small" onclick="changeQuantity('${c.type}',${c.id},1)">+</button>
+            <button class="small" onclick="changeQuantity('${c.type}',${c.id},-1)">-</button>
+        </div>
+    `).join("");
+
+    const total = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
+    document.getElementById("cartTotal").textContent = "Total: ₹" + total;
+}
+
+// ---------------- CUSTOMERS ----------------
+
+document.getElementById("customerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter a valid 10-digit phone number.");
+        return;
+    }
+
+    customers.push({
+        id: Date.now(),
+        name,
+        phone,
+        address
+    });
+
+    saveData();
+    this.reset();
+    renderCustomers();
+    updateStats();
+    alert("Customer added successfully.");
+});
+
+function renderCustomers() {
+    document.getElementById("customerList").innerHTML =
+        customers.map(c => `
+            <div class="card">
+                <h3>${safe(c.name)}</h3>
+                <p>📞 ${safe(c.phone)}</p>
+                <p>📍 ${safe(c.address)}</p>
+                <button class="danger" onclick="deleteCustomer(${c.id})">Delete</button>
+            </div>
+        `).join("") || `<p class="empty">No customers registered.</p>`;
+}
+
+function deleteCustomer(id) {
+    customers = customers.filter(c => c.id !== id);
+    saveData();
+    refreshAll();
+}
+
+// ---------------- ORDERS ----------------
+
+const statuses = [
+    "Order Placed",
+    "Preparing",
+    "Rider Assigned",
+    "Picked Up",
+    "Out for Delivery",
+    "Delivered"
+];
+
+function placeOrder() {
+    if (!cart.length) {
+        alert("Please add items to cart first.");
+        return;
+    }
+
+    if (!customers.length) {
+        alert("Please register a customer first.");
+        showPage("customers");
+        return;
+    }
+
+    const customerOptions = customers.map(c =>
+        `${c.id}|${c.name} (${c.phone})`
+    );
+
+    const selected = prompt(
+        "Enter customer ID:\n" + customerOptions.join("\n")
+    );
+
+    const customer = customers.find(c => String(c.id) === String(selected));
+    if (!customer) {
+        alert("Invalid customer ID.");
+        return;
+    }
+
+    const total = cart.reduce((sum, c) => sum + c.price * c.quantity, 0);
+
+    const order = {
+        id: "RW" + Date.now(),
+        customerId: customer.id,
+        customerName: customer.name,
+        phone: customer.phone,
+        address: customer.address,
+        items: cart.map(c => ({...c})),
+        total,
+        status: statuses[0],
+        riderId: null,
+        date: new Date().toLocaleString(),
+        eta: null
+    };
+
+    orders.unshift(order);
+    cart = [];
+    saveData();
+    refreshAll();
+    alert("Order placed successfully. Order ID: " + order.id);
+}
+
+function updateOrderStatus(id, status) {
+    const order = orders.find(o => o.id === id);
+    if (!order) return;
+
+    order.status = status;
+    if (status === "Rider Assigned" && riders.length && !order.riderId) {
+        order.riderId = riders[0].id;
+    }
+
+    saveData();
+    refreshAll();
+}
+
+function deleteOrder(id) {
+    if (!confirm("Delete this order?")) return;
+    orders = orders.filter(o => o.id !== id);
+    saveData();
+    refreshAll();
+}
+
+function renderOrders() {
+    document.getElementById("orderTable").innerHTML =
+        orders.map(o => `
+            <tr>
+                <td>${safe(o.id)}</td>
+                <td>${safe(o.customerName)}</td>
+                <td>${o.items.map(i => safe(i.name) + " × " + i.quantity).join(", ")}</td>
+                <td>₹${o.total}</td>
+                <td><span class="badge">${safe(o.status)}</span></td>
+                <td>
+                    <select onchange="updateOrderStatus('${safe(o.id)}',this.value)">
+                        ${statuses.map(s => `
+                            <option value="${safe(s)}" ${o.status === s ? "selected" : ""}>${safe(s)}</option>
+                        `).join("")}
+                    </select>
+                </td>
+                <td><button class="danger" onclick="deleteOrder('${safe(o.id)}')">Delete</button></td>
+            </tr>
+        `).join("") || `<tr><td colspan="7">No orders available.</td></tr>`;
+}
+
+// ---------------- RIDERS ----------------
+
+document.getElementById("riderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("riderName").value.trim();
+    const phone = document.getElementById("riderPhone").value.trim();
+    const vehicle = document.getElementById("riderVehicle").value.trim();
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter a valid 10-digit phone number.");
+        return;
+    }
+
+    riders.push({
+        id: Date.now(),
+        name,
+        phone,
+        vehicle
+    });
+
+    saveData();
+    this.reset();
+    renderRiders();
+    updateStats();
+    alert("Rider registered successfully.");
+});
+
+function renderRiders() {
+    document.getElementById("riderList").innerHTML =
+        riders.map(r => `
+            <div class="card">
+                <h3>🏍 ${safe(r.name)}</h3>
+                <p>Phone: ${safe(r.phone)}</p>
+                <p>Vehicle: ${safe(r.vehicle)}</p>
+                <button class="danger" onclick="deleteRider(${r.id})">Delete</button>
+            </div>
+        `).join("") || `<p class="empty">No riders registered.</p>`;
+}
+
+function deleteRider(id) {
+    riders = riders.filter(r => r.id !== id);
+    orders.forEach(o => {
+        if (o.riderId === id) o.riderId = null;
+    });
+    saveData();
+    refreshAll();
+}
+
+// ---------------- DELIVERY PREDICTION ----------------
+
+document.getElementById("predictionForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const distance = Number(document.getElementById("distance").value);
+    const prep = Number(document.getElementById("prepTime").value);
+    const traffic = Number(document.getElementById("traffic").value);
+    const weather = Number(document.getElementById("weather").value);
+    const speed = Number(document.getElementById("speed").value);
+
+    if (
+        !Number.isFinite(distance) || distance <= 0 ||
+        !Number.isFinite(prep) || prep < 0 ||
+        !Number.isFinite(traffic) || traffic < 0 || traffic > 10 ||
+        !Number.isFinite(speed) || speed <= 0
+    ) {
+        alert("Please enter valid delivery details.");
+        return;
+    }
+
+    // Demo baseline calculation.
+    // Replace this formula with your trained Flask ML model API.
+    const travelMinutes = (distance / speed) * 60;
+    const trafficMinutes = traffic * 1.5;
+    const weatherMinutes = travelMinutes * (weather - 1);
+
+    const totalSeconds = Math.ceil(
+        (prep + travelMinutes + trafficMinutes + weatherMinutes) * 60
+    );
+
+    showPredictionResult(distance, totalSeconds, prep, traffic);
+});
+
+function showPredictionResult(distance, totalSeconds, prep, traffic) {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+
+    const deliveryDate = new Date(Date.now() + totalSeconds * 1000);
+
+    const estimatedTime = deliveryDate.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+    document.getElementById("predictionResult").innerHTML = `
+        <div class="result-box">
+            <h3>🤖 Delivery Prediction Result</h3>
+            <p>Delivery Distance: <b>${distance.toFixed(1)} KM</b></p>
+            <p>Estimated Duration: <b>${minutes} Minutes ${seconds} Seconds</b></p>
+            <p>Estimated Delivery Time: <b>${estimatedTime}</b></p>
+            <p>Preparation Time: ${prep} minutes</p>
+            <p>Traffic Level: ${traffic}/10</p>
+            <p class="muted">Demo estimate, not a trained ML model prediction.</p>
+        </div>
+    `;
+}
+
+// ---------------- ROUTE RANKING ----------------
+
+function rankRoutes() {
+    const distance = Number(document.getElementById("routeDistance").value);
+    const traffic = Number(document.getElementById("routeTraffic").value);
+
+    if (!Number.isFinite(distance) || distance <= 0 ||
+        !Number.isFinite(traffic) || traffic < 0 || traffic > 10) {
+        alert("Enter valid distance and traffic values.");
+        return;
+    }
+
+    const routes = [
+        {name:"Route A", factor:1.0, trafficFactor:1.0, description:"Main Road"},
+        {name:"Route B", factor:1.15, trafficFactor:0.6, description:"Alternative Road"},
+        {name:"Route C", factor:1.3, trafficFactor:0.35, description:"Local Road"}
+    ];
+
+    const ranked = routes.map(route => {
+        const routeDistance = distance * route.factor;
+        const speed = 30;
+        const travelMinutes = routeDistance / speed * 60;
+        const trafficMinutes = traffic * route.trafficFactor;
+        return {
+            ...route,
+            distance: routeDistance,
+            eta: Math.ceil(travelMinutes + trafficMinutes)
+        };
+    }).sort((a,b) => a.eta - b.eta);
+
+    document.getElementById("routeResults").innerHTML =
+        ranked.map((r,i) => `
+            <div class="card route-card">
+                <h3>${i === 0 ? "🏆 Best Route - " : ""}${safe(r.name)}</h3>
+                <p>${safe(r.description)}</p>
+                <p>Distance: ${r.distance.toFixed(2)} KM</p>
+                <p>Estimated Time: ${r.eta} minutes</p>
+                <span class="badge">Rank ${i+1}</span>
+            </div>
+        `).join("");
+}
+
+// ---------------- TRACKING ----------------
+
+function renderTrackingOptions() {
+    const select = document.getElementById("trackingOrder");
+    const current = select.value;
+
+    select.innerHTML = `<option value="">Select an order</option>` +
+        orders.map(o => `
+            <option value="${safe(o.id)}">${safe(o.id)} - ${safe(o.customerName)}</option>
+        `).join("");
+
+    if (orders.some(o => o.id === current)) select.value = current;
+    trackOrder();
+}
+
+function trackOrder() {
+    const id = document.getElementById("trackingOrder").value;
+    const order = orders.find(o => o.id === id);
+    const result = document.getElementById("trackingResult");
+
+    if (!order) {
+        result.innerHTML = "";
+        return;
+    }
+
+    const currentIndex = statuses.indexOf(order.status);
+    const percent = Math.max(0, (currentIndex + 1) / statuses.length * 100);
+
+    const rider = riders.find(r => r.id === order.riderId);
+
+    result.innerHTML = `
+        <div class="result-box">
+            <h3>Order ${safe(order.id)}</h3>
+            <p>Customer: ${safe(order.customerName)}</p>
+            <p>Address: ${safe(order.address)}</p>
+            <p>Current Status: <b>${safe(order.status)}</b></p>
+            <p>Rider: ${rider ? safe(rider.name) : "Not assigned"}</p>
+            <div class="progress">
+                <div class="progress-bar" style="width:${percent}%"></div>
+            </div>
+            ${statuses.map((s,i) => `
+                <p>${i <= currentIndex ? "✅" : "⚪"} ${safe(s)}</p>
+            `).join("")}
+        </div>
+    `;
+}
+
+// ---------------- ADMIN & DASHBOARD ----------------
+
+function updateStats() {
+    const values = {
+        Restaurants: restaurants.length,
+        Food: foods.length,
+        Grocery: groceries.length,
+        Customers: customers.length,
+        Orders: orders.length,
+        Riders: riders.length
+    };
+
+    document.getElementById("dashRestaurants").textContent = values.Restaurants;
+    document.getElementById("dashFood").textContent = values.Food;
+    document.getElementById("dashGrocery").textContent = values.Grocery;
+    document.getElementById("dashCustomers").textContent = values.Customers;
+    document.getElementById("dashOrders").textContent = values.Orders;
+    document.getElementById("dashRiders").textContent = values.Riders;
+
+    document.getElementById("adminRestaurants").textContent = values.Restaurants;
+    document.getElementById("adminFood").textContent = values.Food;
+    document.getElementById("adminGrocery").textContent = values.Grocery;
+    document.getElementById("adminCustomers").textContent = values.Customers;
+    document.getElementById("adminOrders").textContent = values.Orders;
+    document.getElementById("adminRiders").textContent = values.Riders;
+
+    const delivered = orders.filter(o => o.status === "Delivered").length;
+    const pending = orders.length - delivered;
+    const revenue = orders.reduce((sum,o) => sum + o.total, 0);
+
+    document.getElementById("adminDelivered").textContent = "Delivered: " + delivered;
+    document.getElementById("adminPending").textContent = "Pending: " + pending;
+    document.getElementById("adminRevenue").textContent = "Total Order Value: ₹" + revenue;
+
+    document.getElementById("adminOrderTable").innerHTML =
+        orders.slice(0,10).map(o => `
+            <tr>
+                <td>${safe(o.id)}</td>
+                <td>${safe(o.customerName)}</td>
+                <td>₹${o.total}</td>
+                <td>${safe(o.status)}</td>
+            </tr>
+        `).join("") || `<tr><td colspan="4">No orders available.</td></tr>`;
+}
+
+function refreshAll() {
+    renderRestaurants();
+    renderFood();
+    renderGrocery();
+    renderCustomers();
+    renderOrders();
+    renderRiders();
+    renderCart();
+    renderTrackingOptions();
+    updateStats();
+}
+
+// ---------------- START APPLICATION ----------------
+
+refreshAll();
+
+</script>
+</body>
+</html>
