@@ -1,0 +1,105 @@
+{
+  "feature_set": "strict",
+  "dropped_columns": [
+    "fuel_consumed_litres",
+    "fuel_cost_inr",
+    "courier_on_time_pct"
+  ],
+  "n_features": 40,
+  "feature_columns": [
+    "pickup_lat",
+    "pickup_lon",
+    "dest_lat",
+    "dest_lon",
+    "number_of_orders",
+    "partner_current_lat",
+    "partner_current_lon",
+    "partner_to_pickup_km",
+    "route1_min",
+    "route2_min",
+    "route3_min",
+    "recommended_route_min",
+    "distance_km",
+    "order_hour",
+    "order_dayofweek",
+    "order_month",
+    "is_weekend",
+    "route_time_spread",
+    "route_time_std",
+    "min_route_min",
+    "max_route_min",
+    "pickup_dest_lat_diff",
+    "pickup_dest_lon_diff",
+    "partner_near_pickup",
+    "distance_per_min_pred",
+    "vehicle_type__Bike",
+    "vehicle_type__Scooter",
+    "vehicle_type__Van",
+    "order_type__Food_delivery",
+    "order_type__Grocery",
+    "order_type__Pharmacy",
+    "traffic_level__Low",
+    "traffic_level__Medium",
+    "traffic_level__High",
+    "recommended_route__Route_1",
+    "recommended_route__Route_2",
+    "recommended_route__Route_3",
+    "weather__Sunny",
+    "weather__Cloudy",
+    "weather__Rainy"
+  ],
+  "train_rows": 745688,
+  "test_rows": 185663,
+  "target_positive_rate_train": 0.15904641083133964,
+  "target_positive_rate_test": 0.15880924039792527,
+  "models": {
+    "random_forest": {
+      "regression": {
+        "mae_min": 202.0856043139428,
+        "rmse_min": 1125.7243302242352,
+        "median_ae_min": 61.85730401017847,
+        "r2_original_scale": 0.054787381183816763,
+        "mae_log": 0.6407584233967911,
+        "rmse_log": 0.9009286178678151
+      },
+      "classification": {
+        "accuracy": 0.7151290240920377,
+        "precision": 0.32835623872453396,
+        "recall": 0.7592674241139562,
+        "f1": 0.458449377457405,
+        "roc_auc": 0.8123124616033344,
+        "pr_auc": 0.47268957321763416,
+        "confusion_matrix": {
+          "tn": 110386,
+          "fp": 45792,
+          "fn": 7098,
+          "tp": 22387
+        }
+      }
+    },
+    "xgboost": {
+      "regression": {
+        "mae_min": 208.71468936917756,
+        "rmse_min": 1138.0960175880562,
+        "median_ae_min": 64.92343139648438,
+        "r2_original_scale": 0.033897484038943215,
+        "mae_log": 0.6656750615953639,
+        "rmse_log": 0.9301695317439692
+      },
+      "classification": {
+        "accuracy": 0.7028110070396363,
+        "precision": 0.31759577428790503,
+        "recall": 0.7585891131083602,
+        "f1": 0.4477384872536557,
+        "roc_auc": 0.802489972259665,
+        "pr_auc": 0.4584674870686756,
+        "confusion_matrix": {
+          "tn": 108119,
+          "fp": 48059,
+          "fn": 7118,
+          "tp": 22367
+        }
+      }
+    }
+  }
+}
