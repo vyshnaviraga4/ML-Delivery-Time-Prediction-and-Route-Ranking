@@ -1,0 +1,8 @@
+metric,value,unit,description
+MAE,246.62636340685123,minutes,Mean Absolute Error on test.csv
+RMSE,1091.915930303967,minutes,Root Mean Squared Error on test.csv
+R2,0.11070917839330974,score,R-squared on test.csv
+Median_AE,99.64106750488281,minutes,Median absolute error (robust to extreme delays)
+Mean_Actual,314.42338538103985,minutes,Average actual delivery time in test.csv
+Mean_Predicted,309.9874572753906,minutes,Average predicted delivery time
+Test_Rows,185663.0,rows,Number of evaluated test orders
